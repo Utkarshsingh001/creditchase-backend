@@ -1,0 +1,23 @@
+[Unit]
+Description=Credit Roast Show API (Gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/credit-roast/backend
+EnvironmentFile=/opt/credit-roast/backend/.env
+ExecStart=/opt/credit-roast/backend/venv/bin/gunicorn -c gunicorn.conf.py wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=30
+Restart=always
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
